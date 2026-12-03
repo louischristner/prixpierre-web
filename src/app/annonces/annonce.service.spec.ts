@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { Annonce, prixAuM2 } from './annonce';
+import { Annonce, VariationPrix, detailBaisse, prixAuM2 } from './annonce';
 import { AnnonceService } from './annonce.service';
 
 const annonce: Annonce = {
@@ -15,7 +15,11 @@ const annonce: Annonce = {
   etage: 0,
   prix: 241000,
   description: 'Appartement 2 pièces de 59,6 m² à Lyon.',
+  derniereVariationPrix: null,
 };
+
+/** Intl sépare milliers et symboles par des espaces insécables : on les ramène à des espaces simples. */
+const normaliserEspaces = (texte: string | null) => texte?.replace(/[  ]/g, ' ') ?? null;
 
 describe('AnnonceService', () => {
   let service: AnnonceService;
@@ -41,6 +45,21 @@ describe('AnnonceService', () => {
     http.expectOne('/api/annonces?ville=Lyon').flush([annonce]);
   });
 
+  it('filtre les annonces en baisse', () => {
+    service.lister(undefined, true).subscribe();
+    http.expectOne('/api/annonces?prixEnBaisse=true').flush([]);
+  });
+
+  it('combine les filtres ville et prix en baisse', () => {
+    service.lister('Lyon', true).subscribe();
+    http.expectOne('/api/annonces?ville=Lyon&prixEnBaisse=true').flush([]);
+  });
+
+  it('n\'envoie pas prixEnBaisse quand le filtre est désactivé', () => {
+    service.lister('Lyon', false).subscribe();
+    http.expectOne('/api/annonces?ville=Lyon').flush([]);
+  });
+
   it('récupère le détail d\'une annonce', () => {
     service.detail('PP-001669').subscribe((a) => expect(a.ville).toBe('Lyon'));
     http.expectOne('/api/annonces/PP-001669').flush(annonce);
@@ -48,5 +67,29 @@ describe('AnnonceService', () => {
 
   it('calcule le prix au m²', () => {
     expect(prixAuM2(annonce)).toBe(4044);
+  });
+});
+
+describe('detailBaisse', () => {
+  const baisse: VariationPrix = {
+    ancienPrix: 320000,
+    nouveauPrix: 310000,
+    ecart: -10000,
+    ecartPourcentage: -3.1,
+    date: '2026-10-12',
+    enBaisse: true,
+  };
+
+  it('décrit une baisse avec écart en € et en %', () => {
+    expect(normaliserEspaces(detailBaisse(baisse))).toBe('320 000 € → 310 000 € (−10 000 €, −3,1 %) le 12/10/2026');
+  });
+
+  it('ne décrit pas une hausse', () => {
+    const hausse: VariationPrix = { ...baisse, ancienPrix: 280000, nouveauPrix: 290000, ecart: 10000, ecartPourcentage: 3.6, enBaisse: false };
+    expect(detailBaisse(hausse)).toBeNull();
+  });
+
+  it('ne décrit rien sans variation de prix', () => {
+    expect(detailBaisse(null)).toBeNull();
   });
 });

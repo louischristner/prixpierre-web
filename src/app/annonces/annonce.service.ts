@@ -8,8 +8,18 @@ export class AnnonceService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = '/api/annonces';
 
-  lister(ville?: string): Observable<Annonce[]> {
-    const params = ville ? new HttpParams().set('ville', ville) : undefined;
+  /**
+   * @param ville        filtre optionnel sur la ville
+   * @param prixEnBaisse si true, seules les annonces dont la dernière variation de prix est une baisse
+   */
+  lister(ville?: string, prixEnBaisse = false): Observable<Annonce[]> {
+    let params = new HttpParams();
+    if (ville) {
+      params = params.set('ville', ville);
+    }
+    if (prixEnBaisse) {
+      params = params.set('prixEnBaisse', 'true');
+    }
     return this.http.get<Annonce[]>(this.baseUrl, { params });
   }
 
