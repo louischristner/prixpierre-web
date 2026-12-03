@@ -3,7 +3,7 @@ import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map, switchMap } from 'rxjs';
-import { prixAuM2 } from './annonce';
+import { detailBaisse, prixAuM2 } from './annonce';
 import { AnnonceService } from './annonce.service';
 
 @Component({
@@ -23,4 +23,5 @@ export class AnnonceDetail {
     ),
   );
   protected readonly prixAuM2 = prixAuM2;
+  protected readonly detailBaisse = detailBaisse;
 }

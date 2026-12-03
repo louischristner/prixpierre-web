@@ -25,7 +25,12 @@
       @for (annonce of annonces(); track annonce.id) {
         <tr>
           <td>{{ annonce.ville }} ({{ annonce.codePostal }})</td>
-          <td><a [routerLink]="['/annonces', annonce.id]">{{ annonce.typeBien }} {{ annonce.nbPieces }} p.</a></td>
+          <td>
+            <a [routerLink]="['/annonces', annonce.id]">{{ annonce.typeBien }} {{ annonce.nbPieces }} p.</a>
+            @if (annonce.derniereVariationPrix?.enBaisse) {
+              <span class="badge-baisse">Prix en baisse</span>
+            }
+          </td>
           <td class="nombre">{{ annonce.surface | number: '1.0-1' }} m²</td>
           <td class="nombre">{{ annonce.prix | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>
           <td class="nombre">{{ prixAuM2(annonce) | currency: 'EUR' : 'symbol' : '1.0-0' }}</td>

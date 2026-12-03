@@ -8,3 +8,17 @@ th { background: #113454; color: #fbfaf7; font-weight: 600; }
 .prix span { font-size: 1rem; color: #858c99; margin-left: 0.5rem; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
 dt { color: #729190; }
+.badge-baisse {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid #9a3412;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.detail-baisse { color: #9a3412; }

@@ -2,10 +2,17 @@
 
 @if (annonce(); as a) {
   <article>
-    <h2>{{ a.typeBien }} {{ a.nbPieces }} pièces, {{ a.surface | number: '1.0-1' }} m² à {{ a.ville }}</h2>
+    <h2>{{ a.typeBien }} {{ a.nbPieces }} pièces, {{ a.surface | number: '1.0-1' }} m² à {{ a.ville }}
+      @if (a.derniereVariationPrix?.enBaisse) {
+        <span class="badge-baisse">Prix en baisse</span>
+      }
+    </h2>
     <p class="prix">{{ a.prix | currency: 'EUR' : 'symbol' : '1.0-0' }}
       <span>soit {{ prixAuM2(a) | currency: 'EUR' : 'symbol' : '1.0-0' }} / m²</span>
     </p>
+    @if (detailBaisse(a.derniereVariationPrix); as detail) {
+      <p class="detail-baisse">{{ detail }}</p>
+    }
     <dl>
       <dt>Référence</dt><dd>{{ a.id }}</dd>
       <dt>Code postal</dt><dd>{{ a.codePostal }}</dd>
