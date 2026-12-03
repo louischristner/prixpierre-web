@@ -7,6 +7,10 @@
         <option [value]="v">{{ v }}</option>
       }
     </select>
+    <label>
+      <input type="checkbox" [checked]="prixEnBaisse()" (change)="prixEnBaisse.set($any($event.target).checked)" />
+      Prix en baisse
+    </label>
     <span class="compteur">{{ annonces().length }} annonces</span>
   </div>
 
@@ -37,7 +41,11 @@
           <td>{{ annonce.datePublication }}</td>
         </tr>
       } @empty {
-        <tr><td colspan="6">Aucune annonce. L'API est-elle lancée sur le port 8080 ?</td></tr>
+        @if (prixEnBaisse()) {
+          <tr><td colspan="6">Aucune annonce en baisse</td></tr>
+        } @else {
+          <tr><td colspan="6">Aucune annonce. L'API est-elle lancée sur le port 8080 ?</td></tr>
+        }
       }
     </tbody>
   </table>

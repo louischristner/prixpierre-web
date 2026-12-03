@@ -1,5 +1,5 @@
 import { CurrencyPipe, DecimalPipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
@@ -18,8 +18,12 @@ export class AnnonceListe {
 
   protected readonly villes = ['Bordeaux', 'Lille', 'Lyon', 'Marseille', 'Nantes', 'Paris', 'Rennes', 'Toulouse'];
   protected readonly ville = signal('');
+  protected readonly prixEnBaisse = signal(false);
+  private readonly filtres = computed(() => ({ ville: this.ville(), prixEnBaisse: this.prixEnBaisse() }));
   protected readonly annonces = toSignal(
-    toObservable(this.ville).pipe(switchMap((ville) => this.service.lister(ville || undefined))),
+    toObservable(this.filtres).pipe(
+      switchMap(({ ville, prixEnBaisse }) => this.service.lister(ville || undefined, prixEnBaisse)),
+    ),
     { initialValue: [] },
   );
   protected readonly prixAuM2 = prixAuM2;
