@@ -23,7 +23,7 @@
       <section>
         <h3>Évolution du prix</h3>
         @defer (on viewport) {
-          <app-graphique-prix [historique]="historique()" />
+          <app-graphique-prix [historique]="historique()" [prixActuel]="a.prix" />
         } @placeholder {
           <div class="graphique-prix"></div>
         }

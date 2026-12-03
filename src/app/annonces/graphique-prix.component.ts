@@ -28,21 +28,25 @@ Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryS
 })
 export class GraphiquePrix {
   readonly historique = input.required<ChangementPrix[]>();
+  /** Prix affiché actuel, placé à la date du jour en fin de courbe. */
+  readonly prixActuel = input.required<number>();
 
-  protected readonly description = computed(() => descriptionGraphiquePrix(this.historique()));
+  protected readonly description = computed(() => descriptionGraphiquePrix(this.historique(), this.prixActuel()));
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private graphique?: Chart<'line'>;
 
   constructor() {
     afterNextRender(() => {
-      this.graphique = new Chart(this.canvas().nativeElement, configGraphiquePrix(this.historique()));
+      this.graphique = new Chart(this.canvas().nativeElement, configGraphiquePrix(this.historique(), this.prixActuel()));
     });
 
     effect(() => {
-      const config = configGraphiquePrix(this.historique());
+      const config = configGraphiquePrix(this.historique(), this.prixActuel());
       if (this.graphique) {
+        // Les données et les options (infobulles) dépendent toutes deux des points affichés.
         this.graphique.data = config.data;
+        this.graphique.options = config.options ?? {};
         this.graphique.update();
       }
     });
