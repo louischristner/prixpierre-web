@@ -19,6 +19,16 @@
       <dt>Étage</dt><dd>{{ a.etage ?? 'non renseigné' }}</dd>
       <dt>Publiée le</dt><dd>{{ a.datePublication }}</dd>
     </dl>
+    @if (historique().length > 1) {
+      <section>
+        <h3>Évolution du prix</h3>
+        @defer (on viewport) {
+          <app-graphique-prix [historique]="historique()" />
+        } @placeholder {
+          <div class="graphique-prix"></div>
+        }
+      </section>
+    }
     <p>{{ a.description }}</p>
   </article>
 } @else {

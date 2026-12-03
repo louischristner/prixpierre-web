@@ -65,6 +65,11 @@ describe('AnnonceService', () => {
     http.expectOne('/api/annonces/PP-001669').flush(annonce);
   });
 
+  it('récupère l\'historique des prix d\'une annonce', () => {
+    service.historiquePrix('PP-T01').subscribe((historique) => expect(historique).toHaveLength(1));
+    http.expectOne('/api/annonces/PP-T01/historique-prix').flush([{ date: '2026-09-01', prix: 300000 }]);
+  });
+
   it('calcule le prix au m²', () => {
     expect(prixAuM2(annonce)).toBe(4044);
   });

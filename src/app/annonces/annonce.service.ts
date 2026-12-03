@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Annonce } from './annonce';
+import { Annonce, ChangementPrix } from './annonce';
 
 @Injectable({ providedIn: 'root' })
 export class AnnonceService {
@@ -25,5 +25,10 @@ export class AnnonceService {
 
   detail(id: string): Observable<Annonce> {
     return this.http.get<Annonce>(`${this.baseUrl}/${encodeURIComponent(id)}`);
+  }
+
+  /** Historique des prix affichés, du plus ancien au plus récent. */
+  historiquePrix(id: string): Observable<ChangementPrix[]> {
+    return this.http.get<ChangementPrix[]>(`${this.baseUrl}/${encodeURIComponent(id)}/historique-prix`);
   }
 }

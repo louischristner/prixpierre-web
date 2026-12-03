@@ -22,3 +22,4 @@ dt { color: #729190; }
   vertical-align: middle;
 }
 .detail-baisse { color: #9a3412; }
+.graphique-prix { position: relative; max-width: 40rem; height: 16rem; }

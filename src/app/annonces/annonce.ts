@@ -11,6 +11,14 @@ export interface VariationPrix {
   enBaisse: boolean;
 }
 
+/** Changement de prix affiché d'une annonce (une entrée de son historique). */
+export interface ChangementPrix {
+  /** Date du changement, au format yyyy-MM-dd. */
+  date: string;
+  /** Prix affiché après le changement, en euros. */
+  prix: number;
+}
+
 /** Annonce telle que renvoyée par prixpierre-api. */
 export interface Annonce {
   id: string;
@@ -34,7 +42,8 @@ export function prixAuM2(annonce: Annonce): number {
 
 const SIGNE_MOINS = '−';
 
-const formatEuros = new Intl.NumberFormat('fr-FR', {
+/** Montant en euros, sans décimales (« 310 000 € »). */
+export const formatEuros = new Intl.NumberFormat('fr-FR', {
   style: 'currency',
   currency: 'EUR',
   minimumFractionDigits: 0,
@@ -53,7 +62,7 @@ function avecSigne(valeur: number, format: (absolue: number) => string): string 
 }
 
 /** yyyy-MM-dd → dd/MM/yyyy, sans passer par Date (pas de décalage de fuseau). */
-function dateCourte(date: string): string {
+export function dateCourte(date: string): string {
   const [annee, mois, jour] = date.split('-');
   return `${jour}/${mois}/${annee}`;
 }
